@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>몽글숲 친구들</title>
-<meta name="claude:search" content="귀 달린 휴대용 게임기 속에서 한쪽 귀가 접힌 토끼, 볼 빵빵한 햄스터, 망토 두른 하늘다람쥐 중 한 친구를 골라 돌보는 다마고치식 육성 게임. 밥, 간식, 산책, 목욕, 주사, 잠을 챙기고 별 받기 미니게임을 한다. 잔잔한 오르골 배경음악이 있고, 돌보는 방식에 따라 다르게 자란다. Virtual pet game in Korean.">
+<meta name="claude:search" content="귀 달린 휴대용 게임기 속에서 한쪽 귀가 접힌 토끼, 볼 빵빵한 햄스터, 망토 두른 하늘다람쥐, 꼬리 살랑이는 고양이 중 한 친구를 골라 돌보는 다마고치식 육성 게임. 밥, 간식, 산책, 목욕, 주사, 잠을 챙기고 별 받기 미니게임을 한다. 잔잔한 오르골 배경음악이 있고, 돌보는 방식에 따라 다르게 자란다. Virtual pet game in Korean.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 
@@ -82,7 +82,7 @@ h1{font-size:23px;font-weight:400;line-height:1;margin:0 0 9px;text-align:center
   <defs>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9fd3e6"/><stop offset="1" stop-color="#fdf0cf"/></linearGradient>
     <linearGradient id="gr" x2="0" y2="1"><stop stop-color="#d9dc8c"/><stop offset="1" stop-color="#a9c26b"/></linearGradient>
-    <clipPath id="bc"><path d="M-50-58C-50-86-30-97 0-97S50-86 50-58C53-46 62-36 60-22 57-4 32 2 0 2S-57-4-60-22C-62-36-53-46-50-58Z"/></clipPath>
+    <clipPath id="bc"><path d="M-52-50C-52-82-35-96 0-96S52-82 52-50C54-36 60-24 57-10 52 2 28 4 0 4S-52 2-57-10C-60-24-54-36-52-50Z"/></clipPath>
     <g id="kaki"><path d="M0-14 4.5-5 14-3.5 7 3 8.5 13 0 8-8.5 13-7 3-14-3.5-4.5-5Z" fill="#ffd257" stroke="#c98a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M-3-5-6-2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
     <g id="scn"><path d="M-10 340Q20 270 70 300T150 296 230 306 300 290 370 340Z" fill="#8fd0a8"/><path d="M58 340V286H68V340Z" fill="#8b5a3c"/><circle cx="63" cy="270" r="28" fill="#5fae72"/><circle cx="72" cy="262" r="17" fill="#7cc48a"/><path d="M262 340V300H270V340Z" fill="#8b5a3c"/><path d="M266 236 292 306H240Z" fill="#4f9e6b"/><path d="M168 340V322H190V340M160 322H198" stroke="#b97b4c" stroke-width="6" fill="none"/></g>
   </defs>
@@ -139,7 +139,7 @@ dialog p{margin:0 0 12px;font-weight:600}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1 1 40%}
 button.main{background:var(--hot);border-color:var(--hot);color:#fff}
 input{width:100%;font-family:inherit;font-weight:800;font-size:18px;min-height:48px;padding:8px 14px;border:2px solid var(--shell-border);border-radius:14px;background:var(--btn);color:var(--ink);margin:4px 0 12px}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.who button{padding:6px 2px;font-size:15px}.who svg{width:100%;height:76px;display:block}.who [aria-pressed=true]{background:#ffdf9e;border-color:var(--line)}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.who button{padding:6px 2px;font-size:15px}.who svg{width:100%;height:76px;display:block}.who [aria-pressed=true]{background:#ffdf9e;border-color:var(--line)}
 h3{margin:0 0 4px;font-size:16px;font-weight:400}.dex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:10px}.dex div{background:var(--btn);border:2px solid var(--shell-border);border-radius:12px;padding:4px 0;text-align:center;font-size:14px;line-height:1.2}.dex svg{width:100%;height:46px;display:block}.dex .no svg{filter:brightness(0);opacity:.22}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div></dialog>
@@ -153,9 +153,10 @@ let S=fresh(),busy=false,playing=false,mood='',x=170;
 
 /* ---------- 그림 ---------- */
 const SP={
- rabbit:{n:'토끼',c:'#b98a68',d:'#99694b',t:'한쪽 귀가 접힌 느긋한 초코 토끼'},
- hamster:{n:'햄스터',c:'#f3b765',d:'#d8934a',t:'볼주머니 빵빵한 먹보'},
- glider:{n:'하늘다람쥐',c:'#aca4bd',d:'#887e9f',t:'망토 날개를 단 겁쟁이 모험가'}};
+ rabbit:{n:'토끼',c:'#e5be96',d:'#b58559',t:'한쪽 귀가 접힌 느긋한 초코 토끼'},
+ hamster:{n:'햄스터',c:'#f7cb83',d:'#d68a44',t:'볼주머니 빵빵한 먹보'},
+ glider:{n:'하늘다람쥐',c:'#c4b9d8',d:'#9382b0',t:'망토 날개를 단 겁쟁이 모험가'},
+ cat:{n:'고양이',c:'#dcd7e0',d:'#a39bad',t:'꼬리를 살랑이는 도도한 몽글 고양이'}};
 const FORMS={
  baby:{n:'아가',s:.68,t:'이제 막 눈을 떴어요',q:'포대기를 깨워요'},
  child:{n:'꼬마',s:.86,t:'궁금한 게 많아요',q:'밥 주고 놀아요'},
@@ -170,37 +171,61 @@ const WEAR={
  glass:{n:'동글 안경',p:20,g:'<g fill="#fff" fill-opacity=".3" stroke="#3d1d12" stroke-width="3.5"><circle cx="-25" cy="-50" r="15"/><circle cx="25" cy="-50" r="15"/><path d="M-10-51Q0-56 10-51" fill="none"/></g>'},
  straw:{n:'밀짚모자',p:30,g:'<ellipse cy="-88" rx="56" ry="11" fill="#d9a441"/><path d="M-31-90C-30-128 30-128 31-90Q0-80-31-90Z" fill="#f3c96a"/><path d="M-31-97Q0-87 31-97V-88Q0-78-31-88Z" fill="#e8432a"/>'}};
 const EYES={
- ok:'<g stroke="none"><ellipse cx="-25" cy="-51" rx="8" ry="10" fill="#3d2a24"/><ellipse cx="25" cy="-51" rx="8" ry="10" fill="#3d2a24"/><g fill="#fff"><circle cx="-22" cy="-55" r="3.4"/><circle cx="28" cy="-55" r="3.4"/><circle cx="-28" cy="-47" r="1.7"/><circle cx="22" cy="-47" r="1.7"/></g></g>',
- joy:'<path d="M-34-48Q-25-61-16-48M16-48Q25-61 34-48"/>',shut:'<path d="M-34-51Q-25-42-16-51M16-51Q25-42 34-51"/>',sick:'<path d="M-32-55-18-49-32-44M32-55 18-49 32-44"/>',
- sad:'<g stroke="none"><ellipse cx="-25" cy="-50" rx="8" ry="9" fill="#3d2a24"/><ellipse cx="25" cy="-50" rx="8" ry="9" fill="#3d2a24"/><g fill="#fff"><circle cx="-23" cy="-47" r="3.4"/><circle cx="27" cy="-47" r="3.4"/></g></g>'};
-const MOUTH={ok:'<path d="M0-38V-34Q-3-28-9-31M0-34Q3-28 9-31"/>',joy:'<path d="M-9-33Q0-29 9-33 8-19 0-19T-9-33Z" fill="#a8433f"/>',shut:'<path d="M-4-31Q0-28 4-31"/>',sick:'<path d="M-10-29q5-6 10 0t10 0"/>',sad:'<path d="M-7-28Q0-35 7-28"/>',eat:'<ellipse cy="-29" rx="9" ry="8" fill="#a8433f"/>'};
-const BODY='M-50-58C-50-86-30-97 0-97S50-86 50-58C53-46 62-36 60-22 57-4 32 2 0 2S-57-4-60-22C-62-36-53-46-50-58Z',INK='stroke="#6b4434" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+ ok:'<g stroke="none"><ellipse cx="-25" cy="-51" rx="8" ry="10" fill="#2d1a14"/><ellipse cx="25" cy="-51" rx="8" ry="10" fill="#2d1a14"/><g fill="#fff"><circle cx="-22" cy="-55" r="3.2"/><circle cx="28" cy="-55" r="3.2"/><circle cx="-28" cy="-47" r="1.6"/><circle cx="22" cy="-47" r="1.6"/></g></g>',
+ joy:'<path d="M-33-47Q-25-59-17-47M17-47Q25-59 33-47"/>',
+ shut:'<path d="M-33-51Q-25-42-17-51M17-51Q25-42 33-51"/>',
+ sick:'<path d="M-32-55-18-49-32-44M32-55 18-49 32-44"/>',
+ sad:'<g stroke="none"><ellipse cx="-25" cy="-50" rx="8" ry="9" fill="#2d1a14"/><ellipse cx="25" cy="-50" rx="8" ry="9" fill="#2d1a14"/><g fill="#fff"><circle cx="-23" cy="-47" r="3.2"/><circle cx="27" cy="-47" r="3.2"/></g></g>'};
+const MOUTH={
+ ok:'<path d="M-6-33Q-3-31 0-33Q3-31 6-33"/>',
+ joy:'<path d="M-9-33Q0-29 9-33 8-19 0-19T-9-33Z" fill="#dd5d57"/>',
+ shut:'<path d="M-4-31Q0-28 4-31"/>',
+ sick:'<path d="M-10-29q5-6 10 0t10 0"/>',
+ sad:'<path d="M-7-28Q0-35 7-28"/>',
+ eat:'<ellipse cy="-29" rx="9" ry="8" fill="#dd5d57"/>'};
+const BODY='M-52-50C-52-82-35-96 0-96S52-82 52-50C54-36 60-24 57-10 52 2 28 4 0 4S-52 2-57-10C-60-24-54-36-52-50Z',INK='stroke="#3a251e" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"';
 const both=g=>g+`<g transform="scale(-1 1)">${g}</g>`;
 function petArt(k,m='ok',wear='',who=sp()){
  if(k=='seed')return `<g transform="scale(.9)"><path d="M-46-6C-62-36-38-78 0-80S62-36 46-6Q0 8-46-6Z" fill="#f7d9c8" ${INK}/><path d="M-50-28Q0-4 50-28L46-6Q0 8-46-6Z" fill="#eebfa9"/><path d="M-50-30Q0-6 50-30" fill="none" ${INK}/><g fill="#fff6ea"><circle cx="-26" cy="-46" r="5"/><circle cx="2" cy="-58" r="5"/><circle cx="28" cy="-44" r="5"/><circle cx="0" cy="-32" r="5"/></g><path d="M-14-80Q-30-98-8-92 0-104 8-92 30-98 14-80 0-74-14-80Z" fill="#8fc3c9" ${INK}/></g>`;
- const f=FORMS[k],e=m=='eat'?'joy':m,ill=m=='sick',c=ill?'#d5d2ae':SP[who].c,d=ill?'#b3b088':SP[who].d,cream='#fdf0dc';
+ const f=FORMS[k],e=m=='eat'?'joy':m,ill=m=='sick',c=ill?'#d5d2ae':SP[who].c,d=ill?'#b3b088':SP[who].d,cream='#fdf3e5';
  let back='',mark='',front='';
- if(who=='rabbit'){mark=`<path d="M-9-100H9Q8-72 16-58 32-50 28-34 20-22 0-22T-28-34Q-32-50-16-58-8-72-9-100Z" fill="${cream}"/><ellipse cy="0" rx="28" ry="19" fill="${cream}"/>`;
-  back=`<path d="M-12-88C-16-120-18-146-32-146-48-144-46-108-38-80Z" fill="${c}" ${INK}/><path d="M-22-92C-24-116-26-132-32-132-38-128-36-108-31-88Z" fill="#f3b1a8"/><path d="M12-88C12-112 16-140 32-142 50-142 72-128 70-108 66-96 54-106 44-114 42-100 42-90 40-80Z" fill="${c}" ${INK}/><path d="M34-134Q54-132 62-114 50-118 40-126Z" fill="${d}"/>`}
- if(who=='hamster'){back=both(`<circle cx="36" cy="-90" r="15" fill="${c}" ${INK}/><circle cx="37" cy="-90" r="7" fill="#f3a9a0"/>`);
-  mark=`<path d="M-7-99H7L4-72Q0-66-4-72Z" fill="${d}"/>`+both(`<ellipse cx="38" cy="-32" rx="27" ry="21" fill="${cream}"/>`)+`<ellipse cy="-6" rx="34" ry="28" fill="${cream}"/>`}
- if(who=='glider'){back=`<path d="M34-6C70 6 96-10 98-44 100-76 92-104 78-104 62-102 64-78 62-58 60-36 48-26 34-24Z" fill="${d}" ${INK}/><path d="M80-90Q86-50 68-20" fill="none" stroke="${cream}" stroke-width="6" stroke-linecap="round"/>`+both(`<ellipse cx="37" cy="-90" rx="10" ry="13" transform="rotate(28 37 -90)" fill="${c}" ${INK}/><ellipse cx="38" cy="-90" rx="4.5" ry="7" transform="rotate(28 38 -90)" fill="#f3a9a0"/><path d="M48-52Q78-44 80-22 62-20 44-4Z" fill="${d}" ${INK}/><path d="M56-44Q70-38 73-26" fill="none" stroke="${cream}" stroke-width="4" stroke-linecap="round"/>`);
-  mark=both(`<ellipse cx="25" cy="-51" rx="17" ry="18" fill="${d}"/>`)+`<path d="M-4-99H4L3-70H-3Z" fill="${d}"/><ellipse cy="-28" rx="22" ry="14" fill="${cream}"/><ellipse cy="-2" rx="30" ry="20" fill="${cream}"/>`}
+ if(who=='rabbit'){
+  back=`<path d="M-34-82C-46-122-38-146-22-146-6-146-5-120-13-80Z" fill="${c}" ${INK}/>
+<path d="M-30-86C-38-118-33-136-22-136-11-136-10-118-15-86Z" fill="#f5b1a6"/>
+<path d="M11-80C14-106 18-124 34-126 48-128 58-110 50-94 44-84 36-90 28-96 26-88 24-80 20-74Z" fill="${c}" ${INK}/>
+<path d="M26-114C36-116 42-106 38-98 32-92 28-100 24-104Z" fill="#f5b1a6"/>`;
+  mark=`<path d="M-9-94H9Q8-68 15-54 30-46 26-30 18-18 0-18T-26-30Q-30-46-15-54-8-68-9-94Z" fill="${cream}"/><ellipse cy="0" rx="28" ry="19" fill="${cream}"/>`;
+ }
+ if(who=='hamster'){
+  back=both(`<path d="M22-86C18-106 46-106 44-80Z" fill="${c}" ${INK}/><path d="M25-86C22-98 40-98 39-82Z" fill="#f5b1a6"/>`);
+  mark=`<path d="M-6-95H6L4-68Q0-62-4-68Z" fill="${d}"/>`+both(`<ellipse cx="38" cy="-32" rx="27" ry="21" fill="${cream}"/>`)+`<ellipse cy="-4" rx="34" ry="28" fill="${cream}"/>`;
+ }
+ if(who=='glider'){
+  back=`<path d="M34-6C68 12 94-8 96-40 98-72 88-100 74-100 58-98 62-74 58-54 56-32 46-22 34-20Z" fill="${d}" ${INK}/><path d="M76-86C82-46 64-16 44-10" fill="none" stroke="${cream}" stroke-width="5" stroke-linecap="round"/>`+
+  both(`<path d="M23-86C19-106 47-106 45-80Z" fill="${c}" ${INK}/><path d="M26-86C23-98 41-98 40-82Z" fill="#f5b1a6"/>`+`<path d="M48-52C74-44 76-20 42-6Z" fill="${d}" ${INK}/><path d="M54-44Q66-38 68-24" fill="none" stroke="${cream}" stroke-width="4" stroke-linecap="round"/>`);
+  mark=both(`<ellipse cx="25" cy="-51" rx="17" ry="18" fill="${d}"/>`)+`<path d="M-4-95H4L3-66H-3Z" fill="${d}"/><ellipse cy="-28" rx="22" ry="14" fill="${cream}"/><ellipse cy="-2" rx="30" ry="20" fill="${cream}"/>`;
+ }
+ if(who=='cat'){
+  back=both(`<path d="M18-82L34-126L52-84Z" fill="${c}" ${INK}/><path d="M25-88L35-114L44-88Z" fill="#f5b1a6"/>`)+`<path d="M46-12C76-6 96-30 88-60C83-76 68-74 72-56C76-38 64-24 44-24Z" fill="${c}" ${INK}/>`;
+  mark=`<path d="M-10-94H10L6-66Q0-60-6-66Z" fill="${d}"/>`+both(`<path d="M36-46L52-50M36-38L52-36" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`)+`<ellipse cy="-2" rx="28" ry="20" fill="${cream}"/>`;
+ }
  const glow=who=='glider'&&(e=='joy'||e=='shut'||e=='sick');
  let extra='';
- if(k=='baby')extra='<path d="M0-96Q-10-108 0-114 10-112 4-104" fill="none" '+INK+'/>';
+ if(k=='baby')extra='<path d="M0-94Q-10-106 0-112 10-110 4-102" fill="none" '+INK+'/>';
  if(k=='hong')extra='<path d="M0 0C-14-10-7-18 0-11 7-18 14-10 0 0Z" fill="#ee7d86"/>';
  if(k=='dan')extra='<path d="M-49-70Q0-86 49-70V-80Q0-96-47-80Z" fill="#5aa6b8" '+INK+'/><path d="M0-87l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1Z" fill="#ffd257"/>';
  if(k=='got')extra=both('<path d="M16-66Q26-74 37-66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>')+'<path d="M-14-22Q0-16 14-22 12-2 0 4-12-2-14-22Z" fill="#fff" stroke="#6b4434" stroke-width="2.5"/>';
- return `<g transform="scale(${f.s})">${back}<g fill="${d}" ${INK}><ellipse cx="-23" cy="0" rx="15" ry="8"/><ellipse cx="23" cy="0" rx="15" ry="8"/></g>
+ return `<g transform="scale(${f.s})">${back}<g fill="${d}" ${INK}><ellipse cx="-23" cy="1" rx="14" ry="7"/><ellipse cx="23" cy="1" rx="14" ry="7"/></g>
  <path d="${BODY}" fill="${c}"/><g clip-path="url(#bc)">${mark}<path d="M46-70C52-30 40-4-30 4H70V-60Z" fill="${d}" opacity=".28"/></g><path d="${BODY}" fill="none" ${INK}/>
- ${both(`<path d="M46-26Q34-30 32-18 38-8 48-12" fill="${c}" ${INK}/>`)}
- <g fill="#f08f8a" opacity=".6"><ellipse cx="-41" cy="-36" rx="8" ry="5"/><ellipse cx="41" cy="-36" rx="8" ry="5"/></g>
- <g fill="none" stroke="${glow?'#fff6ea':'#3d2a24'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${EYES[e]||EYES.ok}</g><g fill="none" stroke="#3d2a24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${(MOUTH[m]||MOUTH.ok)}</g><ellipse cy="-41" rx="5" ry="3.5" fill="#c4605c"/>
+ ${both(`<path d="M46-24C36-28 34-16 45-12" fill="${c}" ${INK}/>`)}
+ <g fill="#ff9a92" opacity=".65"><ellipse cx="-41" cy="-36" rx="8" ry="5"/><ellipse cx="41" cy="-36" rx="8" ry="5"/></g>
+ <g fill="none" stroke="${glow?'#fff6ea':'#2d1a14'}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">${EYES[e]||EYES.ok}</g><g fill="none" stroke="#2d1a14" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">${(MOUTH[m]||MOUTH.ok)}</g><ellipse cy="-41" rx="5" ry="3.5" fill="#c4605c"/>
  ${m=='sad'?'<path d="M-32-38q-7 11 0 13 7-2 0-13Z" fill="#6cc7e6"/>':''}${ill?'<path d="M-30-80H30V-69H-30Z" fill="#9adbea" stroke="#6b4434" stroke-width="2.5"/>':''}${extra}${front}${wear?WEAR[wear].g:''}</g>`;}
-const CAP={rabbit:c=>both(`<path d="M14 90C2 40 14 4 34 6 62 8 92 22 86 44 82 58 64 40 54 40 48 60 54 74 58 90Z" fill="${c}" stroke="#7a4a35" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 80Q26 44 36 22" stroke="#fff8" stroke-width="7" stroke-linecap="round" fill="none"/>`),
+const CAP={
+ rabbit:c=>both(`<path d="M14 90C2 40 14 4 34 6 62 8 92 22 86 44 82 58 64 40 54 40 48 60 54 74 58 90Z" fill="${c}" stroke="#7a4a35" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 80Q26 44 36 22" stroke="#fff8" stroke-width="7" stroke-linecap="round" fill="none"/>`),
  hamster:c=>both(`<circle cx="58" cy="50" r="33" fill="${c}" stroke="#7a4a35" stroke-width="3.5"/><circle cx="58" cy="50" r="18" fill="#fff8"/>`),
- glider:c=>both(`<ellipse cx="60" cy="56" rx="23" ry="34" transform="rotate(24 60 56)" fill="${c}" stroke="#7a4a35" stroke-width="3.5"/><ellipse cx="61" cy="58" rx="11" ry="21" transform="rotate(24 61 58)" fill="#fff8"/>`)};
+ glider:c=>both(`<ellipse cx="60" cy="56" rx="23" ry="34" transform="rotate(24 60 56)" fill="${c}" stroke="#7a4a35" stroke-width="3.5"/><ellipse cx="61" cy="58" rx="11" ry="21" transform="rotate(24 61 58)" fill="#fff8"/>`),
+ cat:c=>both(`<path d="M26 78L48 16L74 78Z" fill="${c}" stroke="#7a4a35" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 68L50 34L62 68Z" fill="#fff8"/>`)};
 const FOOD={
  rice:{n:'따끈한 쌀밥',p:0,f:30,h:2,d:'배부름 +30',g:'<path d="M-20-4C-18-24 18-24 20-4Z" fill="#fff" stroke="#c9a878" stroke-width="2"/><path d="M-24-5H24C22 14 12 18 0 18S-22 14-24-5Z" fill="#2a7f97"/><path d="M4 18C16 17 22 12 24-5H14C14 8 10 15 4 18Z" fill="#1b5f73"/>'},
  soup:{n:'된장국 한 상',p:6,f:55,h:8,d:'배부름 +55, 기분 +8',g:'<ellipse cy="-6" rx="25" ry="9" fill="#c98a3a"/><path d="M-10-10h9v7h-9ZM4-8h8v6H4Z" fill="#fff6dc"/><path d="M-25-6Q0 8 25-6C24 14 12 19 0 19S-24 14-25-6Z" fill="#5a3222"/>'},
@@ -227,7 +252,7 @@ function audio(){if(!AC)try{AC=new (window.AudioContext||window.webkitAudioConte
 // 물방울처럼 통통 튀는 소리: 음 하나마다 살짝 올라가며 사라진다
 function tone(f0,f1,at,len,vol,type='sine'){const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(OUT);o.start(t);o.stop(t+len+.02)}
 function beep(...n){if(!S.sound||!audio())return;n.forEach((f,i)=>{tone(f*.8,f*1.15,i*.1,.15,.3);tone(f*2,f*2.3,i*.1,.07,.06)})}
-const VOICE={rabbit:[[620,980],[760,1150]],hamster:[[1150,1650],[1250,1850],[1150,1700]],glider:[[900,1500],[1500,1050]]};
+const VOICE={rabbit:[[620,980],[760,1150]],hamster:[[1150,1650],[1250,1850],[1150,1700]],glider:[[900,1500],[1500,1050]],cat:[[700,1250],[1250,820]]};
 const sfx={pop(){tone(420,900,0,.09,.22)},voice(){VOICE[sp()].forEach(([a,b],i)=>tone(a,b,i*.12,.12,.2))},munch(){tone(520,300,0,.06,.24,'triangle');tone(640,360,.09,.06,.2,'triangle')},ouch(){tone(700,1500,0,.1,.24);tone(1500,620,.12,.34,.22)},bubble(){for(let i=0;i<9;i++){const f=500+Math.random()*700;tone(f,f*1.8,i*.2+Math.random()*.08,.1,.2)}},brush(){for(let i=0;i<4;i++)tone(300,520,i*.3,.12,.18,'triangle')}};
 const play=k=>{if(S.sound&&audio())sfx[k]()};
 /* 배경음악: 이 게임을 위해 새로 쓴 느린 오르골 왈츠 (음, 박) */
