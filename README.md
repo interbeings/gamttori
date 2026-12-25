@@ -19,4 +19,4 @@
 
 ## 구성
 
-HTML, CSS, JavaScript가 모두 `index.html` 한 파일에 있습니다. 그림은 SVG, 소리와 음악은 Web Audio로 직접 만든 창작물이며 글꼴(Jua)만 Google Fonts에서 불러옵니다.
+HTML, CSS, JavaScript, 그림이 모두 `index.html` 한 파일에 있습니다. 동물 친구와 풀밭 배경은 수채화 그림을 오려 넣었고, 표정과 소품은 그 위에 SVG로 그립니다. 소리와 음악은 Web Audio로 만들며, 글꼴(Jua)만 Google Fonts에서 불러옵니다.
